@@ -3,11 +3,12 @@ import type { ExpoConfig } from "expo/config";
 const config: ExpoConfig = {
   name: "Veymur Sensor",
   slug: "veymur-sensor",
-  version: "0.0.1",
+  version: process.env.VEYMUR_VERSION_NAME || "0.0.1",
   platforms: ["android"],
   icon: "./assets/icon.png",
   android: {
     package: "com.veymur.sensor",
+    versionCode: Number(process.env.VEYMUR_VERSION_CODE || 1),
     allowBackup: false,
     adaptiveIcon: {
       foregroundImage: "./assets/adaptive-icon.png",
@@ -31,6 +32,7 @@ const config: ExpoConfig = {
       },
     ],
     "./modules/veymur-recorder/plugin/withVeymurRecorder.cjs",
+    "./plugins/withReleaseSigning.cjs",
   ],
 };
 export default config;
