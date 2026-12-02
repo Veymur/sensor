@@ -130,4 +130,8 @@ Report bugs or suggest improvements in [GitHub Issues](https://github.com/Veymur
 
 ## License
 
-The repository currently has no project-wide license file. The bundled fonts have their own [license notices](apps/sensor/assets/fonts/README.md).
+Veymur Sensor is licensed under the [Apache License 2.0](LICENSE). Copyright 2026 Veymur, see [NOTICE](NOTICE).
+
+The license covers the source code. It does not grant permission to use the Veymur name, logo, or app icon, except to describe where the code came from.
+
+Third-party components keep their own licenses: the bundled fonts (see their [license notices](apps/sensor/assets/fonts/README.md)), the Polar BLE SDK, and SQLCipher.
