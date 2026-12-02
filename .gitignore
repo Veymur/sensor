@@ -19,3 +19,5 @@ diagnostic-exports/
 /docs/
 /docs/**
 FORMATTING.md
+*.jks
+*.keystore

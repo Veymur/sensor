@@ -81,9 +81,11 @@ Veymur Sensor is an Android workout recorder for people who train with a Polar V
 
 ## Download
 
-[**GitHub Releases**](https://github.com/Veymur/sensor/releases)
+<p>
+  <a href="https://github.com/Veymur/sensor/releases/latest/download/veymur-sensor.apk"><img src="https://img.shields.io/badge/Download-APK-0B6A63?style=for-the-badge&logo=android&logoColor=white" alt="Download the latest Veymur Sensor APK" height="36"></a>
+</p>
 
-No APK has been published yet. Until one is available, [build the standalone APK from source](#build-from-source).
+The button always downloads the APK from the [latest release](https://github.com/Veymur/sensor/releases/latest). Earlier versions are in [GitHub Releases](https://github.com/Veymur/sensor/releases). You can also [build the standalone APK from source](#build-from-source).
 
 Veymur Sensor requires **Android 13 or later** on **arm64-v8a** or **x86_64**. Open the APK on your phone to install it. The standalone build runs without Metro.
 
@@ -120,7 +122,7 @@ The APK is written to `apps/sensor/android/app/build/outputs/apk/release/app-rel
 
 See the [app development guide](apps/sensor/README.md), [compatibility notes](docs/compatibility.md), [native Kotlin prototype](apps/sensor-stage0/README.md), or [Expo bridge probe](apps/sensor-bridge-probe/README.md) for more detail.
 
-Maintainers can publish `veymur-sensor.apk` by pushing a `sensor-v*` tag. The [release workflow](.github/workflows/sensor-release.yml) builds and verifies the standalone APK before attaching it to a GitHub release.
+Maintainers build and sign release APKs locally. The release key never leaves the maintainer's machine. `npm run release:apk -- 0.1.0` sets the version, builds and verifies the APK, and checks its signature. It writes `apps/sensor/artifacts/release/veymur-sensor.apk`, which is then attached by hand to the `v0.1.0` GitHub release.
 
 ## Contributing
 
