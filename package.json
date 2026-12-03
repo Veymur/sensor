@@ -1,6 +1,7 @@
 {
   "name": "veymur-sensor-tooling",
   "private": true,
+  "license": "Apache-2.0",
   "packageManager": "npm@10.9.7",
   "engines": {
     "node": ">=22.13.0 <23",
