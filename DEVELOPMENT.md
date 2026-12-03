@@ -1,14 +1,14 @@
 # Veymur Sensor — Android diagnostic recorder
 
-Migration stages 3–6 provide the Android host, migrated Kotlin core, command/state bridge and React Native diagnostic screen. `getModuleInfo` reports contractVersion=12/recorderImplemented=true; the screen supports discovery, explicit device selection, optional route, live GPS distance, start/pause/resume/confirmed finish, session ZIP sharing and permission settings. Bluetooth is requested on search, location on enabling the route, and notification denial does not block recording. iOS remains unsupported. See the [diagnostic UI report](../../docs/recorder/recorder-diagnostic-ui.md) and [bridge contract](../../docs/recorder/recorder-bridge-contract.md).
+Migration stages 3–6 provide the Android host, migrated Kotlin core, command/state bridge and React Native diagnostic screen. `getModuleInfo` reports contractVersion=12/recorderImplemented=true; the screen supports discovery, explicit device selection, optional route, live GPS distance, start/pause/resume/confirmed finish, session ZIP sharing and permission settings. Bluetooth is requested on search, location on enabling the route, and notification denial does not block recording. iOS remains unsupported. See the [diagnostic UI report](docs/recorder/recorder-diagnostic-ui.md) and [bridge contract](docs/recorder/recorder-bridge-contract.md).
 
-Polar diagnostic stages D1–D2 now add explicit immutable SDK input events before recorder processing, separate receipt/worker timing, all 16 base callback signatures and unfiltered discovery results. D3 provides the native encrypted journal and D4 adds explicit capture controls; D5 adds capture export and deletion: the current Export last session button still produces the existing session ZIP. The native test sink is disabled by default. See the [input contract](../../docs/diagnostic/polar-diagnostic-contract.md) and [implementation checks](../../docs/diagnostic/polar-diagnostic-implementation.md). Rebuild native after these changes; existing stage-8 APKs do not contain this boundary.
+Polar diagnostic stages D1–D2 now add explicit immutable SDK input events before recorder processing, separate receipt/worker timing, all 16 base callback signatures and unfiltered discovery results. D3 provides the native encrypted journal and D4 adds explicit capture controls; D5 adds capture export and deletion: the current Export last session button still produces the existing session ZIP. The native test sink is disabled by default. See the [input contract](docs/diagnostic/polar-diagnostic-contract.md) and [implementation checks](docs/diagnostic/polar-diagnostic-implementation.md). Rebuild native after these changes; existing stage-8 APKs do not contain this boundary.
 
-D3 adds `DiagnosticJournal`/`DiagnosticCapture` with a separate SQLCipher database, Keystore wrapping key and writer thread, bounded non-blocking offers, atomic checkpoints, explicit losses/limits, interrupted recovery and native deletion. Capture remains off until explicitly enabled. D4 exposes `startDiagnostic`/`stopDiagnostic` and a compact status through bridge v5; JS never receives raw callbacks. Capture owns the foreground service even without a session. Finish keeps capture active; stopping capture leaves a session active. Stop acknowledges the drained, committed queue or returns `DIAGNOSTIC_ERROR`. Capture does not start discovery or initialize Polar. Reopening detects interrupted captures without resuming them. See [D4 checks and limits](../../docs/diagnostic/polar-diagnostic-d4-implementation.md). The provisional 64-record/250-ms commit policy has emulator measurements; Galaxy A23 measurements remain pending. See [D3 behavior, commands, measurements and limitations](../../docs/diagnostic/polar-diagnostic-d3-implementation.md).
+D3 adds `DiagnosticJournal`/`DiagnosticCapture` with a separate SQLCipher database, Keystore wrapping key and writer thread, bounded non-blocking offers, atomic checkpoints, explicit losses/limits, interrupted recovery and native deletion. Capture remains off until explicitly enabled. D4 exposes `startDiagnostic`/`stopDiagnostic` and a compact status through bridge v5; JS never receives raw callbacks. Capture owns the foreground service even without a session. Finish keeps capture active; stopping capture leaves a session active. Stop acknowledges the drained, committed queue or returns `DIAGNOSTIC_ERROR`. Capture does not start discovery or initialize Polar. Reopening detects interrupted captures without resuming them. See [D4 checks and limits](docs/diagnostic/polar-diagnostic-d4-implementation.md). The provisional 64-record/250-ms commit policy has emulator measurements; Galaxy A23 measurements remain pending. See [D3 behavior, commands, measurements and limitations](docs/diagnostic/polar-diagnostic-d3-implementation.md).
 
-D5 adds a native streaming capture ZIP exporter, capture list/selection, confirmed deletion and a 24-hour cache export TTL. Stop active capture explicitly before export. The ZIP is **unencrypted** and contains HR/device identifiers; use the system share dialog to choose where to save it. This is separate from Export last session. Rebuild for bridge v5/core `stage0-777a33b-polar-replay-d7`. See [D5 behavior, verification and limits](../../docs/diagnostic/polar-diagnostic-d5-implementation.md).
+D5 adds a native streaming capture ZIP exporter, capture list/selection, confirmed deletion and a 24-hour cache export TTL. Stop active capture explicitly before export. The ZIP is **unencrypted** and contains HR/device identifiers; use the system share dialog to choose where to save it. This is separate from Export last session. Rebuild for bridge v5/core `stage0-777a33b-polar-replay-d7`. See [D5 behavior, verification and limits](docs/diagnostic/polar-diagnostic-d5-implementation.md).
 
-D7 adds deterministic native replay tests using the live Polar processor and session control, virtual UTC/monotonic time, an in-memory transaction adapter and separately authored expectations. Capture now includes `start/pause/resume/finish` command acceptance and terminal results. Bridge remains v5; rebuild for core `stage0-777a33b-polar-replay-d7`. Old captures retain their incomplete replay context; see [replay commands and limits](diagnostics/fixtures/README.md#native-deterministic-replay) and [D7 verification](../../docs/diagnostic/polar-diagnostic-d7-implementation.md).
+D7 adds deterministic native replay tests using the live Polar processor and session control, virtual UTC/monotonic time, an in-memory transaction adapter and separately authored expectations. Capture now includes `start/pause/resume/finish` command acceptance and terminal results. Bridge remains v5; rebuild for core `stage0-777a33b-polar-replay-d7`. Old captures retain their incomplete replay context; see [replay commands and limits](diagnostics/fixtures/README.md#native-deterministic-replay) and [D7 verification](docs/diagnostic/polar-diagnostic-d7-implementation.md).
 
 Validate a copied capture ZIP independently on your computer with Python (standard library only):
 
@@ -26,7 +26,7 @@ python3 scripts/prepare_polar_fixture.py prepare /private/capture.zip --kind syn
 python3 scripts/prepare_polar_fixture.py check /private/hr-gap.fixture.json --source /private/capture.zip
 ```
 
-D6 verifies fixture preparation; the native replay engine and its expected-result assertions remain D7. See [D6 commands, results and limits](../../docs/diagnostic/polar-diagnostic-d6-implementation.md).
+D6 verifies fixture preparation; the native replay engine and its expected-result assertions remain D7. See [D6 commands, results and limits](docs/diagnostic/polar-diagnostic-d6-implementation.md).
 
 The Stage 0 recorder and stage 2 dependency probe remain separately installed/testable:
 
@@ -42,7 +42,7 @@ Their databases, preferences and Keystore scopes are separate. No automatic data
 
 Node **22.22.2**, npm **10.9.7**, a full JDK **21** (with `javac`), Android SDK Platform **36**, Build Tools **36.0.0**, platform-tools, NDK **27.1.12297006**, CMake **3.22.1**. The selected Gradle is **9.3.1**, Kotlin compiler **2.3.20**, AGP **8.12.0**; the recorder module targets Java 17 bytecode. npm/Maven/Google/JitPack and Gradle downloads need network access. No Expo/EAS account is required for these local builds.
 
-Versions inherited from the stage 2 probe: Expo **57.0.28**, RN **0.86.3**, React **19.2.3**, expo-dev-client **57.0.20**, expo-build-properties **57.0.22**. Native dependencies Polar **8.4.0**, SQLCipher **4.6.1** and androidx.sqlite **2.4.0** are used by the migrated native core. Effective Android minimum is **API 33 / Android 13**; compile/target SDK is 36. Checked build ABIs are arm64-v8a and x86_64. See [compatibility](../../docs/compatibility.md) for sources and remaining platform limitations.
+Versions inherited from the stage 2 probe: Expo **57.0.28**, RN **0.86.3**, React **19.2.3**, expo-dev-client **57.0.20**, expo-build-properties **57.0.22**. Native dependencies Polar **8.4.0**, SQLCipher **4.6.1** and androidx.sqlite **2.4.0** are used by the migrated native core. Effective Android minimum is **API 33 / Android 13**; compile/target SDK is 36. Checked build ABIs are arm64-v8a and x86_64. See [compatibility](docs/compatibility.md) for sources and remaining platform limitations.
 
 Configure `JAVA_HOME` and `ANDROID_HOME`, and add platform-tools to PATH. On the validation machine:
 
@@ -53,7 +53,7 @@ export ANDROID_SDK_ROOT="$ANDROID_HOME"
 export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH"
 ```
 
-From `apps/sensor`:
+From the repository root:
 
 ```bash
 npm ci
@@ -72,7 +72,7 @@ APK: `android/app/build/outputs/apk/debug/app-debug.apk`. The debug key is local
 
 ## Launch the development build
 
-Start an Android emulator or an authorized phone; find its serial with `adb devices -l`. In another terminal, from `apps/sensor`:
+Start an Android emulator or an authorized phone; find its serial with `adb devices -l`. In another terminal, from the repository root:
 
 ```bash
 npm run start -- --host localhost
@@ -95,7 +95,7 @@ An incompatible native binary produces a rebuild/reinstall error. Expo Go cannot
 
 ## D8 hardware validation
 
-The [H01–H07 protocol](../../docs/diagnostic/polar-diagnostic-d8-hardware-protocol.md) covers Galaxy A23 / Android 14 and Polar Verity Sense capture/session comparison, locking, JS detach, Bluetooth recovery, offline operation, interruption and paired battery/load measurements. The [D8 preparation report](../../docs/diagnostic/polar-diagnostic-d8-implementation.md) records the offline APK hash and actual results. Hardware validation is pending device access; emulator results do not close it. Preserve an existing installation and verify its signing certificate before replacing it.
+The [H01–H07 protocol](docs/diagnostic/polar-diagnostic-d8-hardware-protocol.md) covers Galaxy A23 / Android 14 and Polar Verity Sense capture/session comparison, locking, JS detach, Bluetooth recovery, offline operation, interruption and paired battery/load measurements. The [D8 preparation report](docs/diagnostic/polar-diagnostic-d8-implementation.md) records the offline APK hash and actual results. Hardware validation is pending device access; emulator results do not close it. Preserve an existing installation and verify its signing certificate before replacing it.
 
 ## Autonomous diagnostic APK — embedded JS
 
@@ -129,9 +129,9 @@ For an emulator offline-start check: stop the Metro process started for this pro
 - Export last session creates a schema-1 diagnostic ZIP and opens Android sharing with a scoped read URI. The chooser is not proof a recipient saved the file. The ZIP can include precise coordinates; choose the destination deliberately.
 - After interrupted process termination, reopening the service marks the available unfinished portion interrupted and shows the recovered count. Export reads the latest available session. No continuity after force-stop/reboot, automatic stream resumption, old-prototype data import or full history UI is promised.
 
-Analyze an exported ZIP from the platform root with `python3 apps/sensor-stage0/scripts/analyze_export.py /path/to/export.zip`. Counts, pauses, HR/GPS gaps and receipt timestamps are diagnostic facts; no zero filling or medical interpretation is added.
+Analyze an exported ZIP from the repository root with `python3 scripts/analyze_export.py /path/to/export.zip`. Counts, pauses, HR/GPS gaps and receipt timestamps are diagnostic facts; no zero filling or medical interpretation is added.
 
-Current build identities, exact checks and open hardware criteria: [preliminary stage-8 report](../../docs/android-migration-delivery.md). Stage 7 is deferred by the user; stage 8 is not fully complete until the physical-device comparison is done.
+Current build identities, exact checks and open hardware criteria: [preliminary stage-8 report](docs/android-migration-delivery.md). Stage 7 is deferred by the user; stage 8 is not fully complete until the physical-device comparison is done.
 
 ## Source ownership and clean regeneration
 
@@ -146,7 +146,7 @@ To test regeneration after committing the source, create a separate checkout fro
 ```bash
 SENSOR_CHECKOUT="$(mktemp -d /tmp/veymur-sensor-checkout.XXXXXX)"
 git worktree add --detach "$SENSOR_CHECKOUT" HEAD
-cd "$SENSOR_CHECKOUT/apps/sensor"
+cd "$SENSOR_CHECKOUT"
 npm ci
 npm run typecheck
 npm run lint
@@ -192,29 +192,29 @@ adb -s emulator-5554 shell am instrument -w -r \
   com.veymur.sensor.test/androidx.test.runner.AndroidJUnitRunner
 adb -s emulator-5554 pull /sdcard/Android/data/com.veymur.sensor/files/stage4-synthetic-completed.zip /tmp/stage4-completed.zip
 adb -s emulator-5554 pull /sdcard/Android/data/com.veymur.sensor/files/stage4-synthetic-interrupted.zip /tmp/stage4-interrupted.zip
-python3 ../sensor-stage0/scripts/analyze_export.py /tmp/stage4-completed.zip
-python3 ../sensor-stage0/scripts/analyze_export.py /tmp/stage4-interrupted.zip
+python3 scripts/analyze_export.py /tmp/stage4-completed.zip
+python3 scripts/analyze_export.py /tmp/stage4-interrupted.zip
 ```
 
-Both ZIPs passed the unchanged Python analyzer and CRC checks. Full stage 4 commands, main/clean APK hashes, synthetic results and limits: [native core report](../../docs/stage-0/react-native-core-migration-validation.ru.md).
+Both ZIPs passed the unchanged Python analyzer and CRC checks. Full stage 4 commands, main/clean APK hashes, synthetic results and limits: [native core report](docs/stage-0/react-native-core-migration-validation.ru.md).
 
-Commands/results, APK identities and clean-checkout details are recorded in the [stage 3 report](../../docs/stage-0/react-native-minimal-app-validation.ru.md) and [recorder validation](../../docs/recorder-validation.md). Migration reports under `docs/stage-0/` and local APK/log artifacts are ignored by Git according to repository preferences.
+Commands/results, APK identities and clean-checkout details are recorded in the [stage 3 report](docs/stage-0/react-native-minimal-app-validation.ru.md) and [recorder validation](docs/recorder-validation.md). Migration reports under `docs/stage-0/` and local APK/log artifacts are ignored by Git according to repository preferences.
 
-Known stage 2 limitations remain: deprecated APIs in Expo/RN, npm audit findings in the inherited tooling graph, and the Linux RN DevTools SUID configuration issue. These do not constitute release approval. No physical Galaxy A23, real BLE/GPS, sustained foreground recording, offline bundle, battery, 16 KB runtime or Swift/iOS recorder validation is claimed here. Keystore/storage recovery has emulator evidence only. Stage 5 now implements commands, commit acknowledgments and snapshots; final checks are in [recorder validation](../../docs/recorder-validation.md). Stage 6 now provides diagnostic controls/permissions; [UI verification](../../docs/recorder/recorder-diagnostic-ui.md) documents scope. Next: migration stage 7, compare this RN recorder on the real Galaxy A23/Polar sensor, including a locally bundled offline APK.
+Known stage 2 limitations remain: deprecated APIs in Expo/RN, npm audit findings in the inherited tooling graph, and the Linux RN DevTools SUID configuration issue. These do not constitute release approval. No physical Galaxy A23, real BLE/GPS, sustained foreground recording, offline bundle, battery, 16 KB runtime or Swift/iOS recorder validation is claimed here. Keystore/storage recovery has emulator evidence only. Stage 5 now implements commands, commit acknowledgments and snapshots; final checks are in [recorder validation](docs/recorder-validation.md). Stage 6 now provides diagnostic controls/permissions; [UI verification](docs/recorder/recorder-diagnostic-ui.md) documents scope. Next: migration stage 7, compare this RN recorder on the real Galaxy A23/Polar sensor, including a locally bundled offline APK.
 
 ### Local history API
 
-`LocalDataClient` provides paginated `listSessions`, `getSessionDetails`, bounded `readStream`, `getPreferences`, revision-checked `saveSettings`/`saveRanges`, `deleteSession` and `pendingDeletions`. All commands use the native writer through bridge v12 (local operations were introduced in v6); no account/network or screen lifecycle is required. SQL schema v3 adds a durable file-cleanup queue. Details require explicit aggregate parameters; unavailable metrics stay null. Selected ranges are snapshotted at session start. Recording/paused/finishing sessions cannot be deleted. A pending cleanup is visible and retryable with the same session ID, including after restart. Shared copies remain outside this operation. Product history, deletion confirmation and user CSV/GPX export are added in stage 4. See [local operations contract and verification](../../docs/local-data-operations.md).
+`LocalDataClient` provides paginated `listSessions`, `getSessionDetails`, bounded `readStream`, `getPreferences`, revision-checked `saveSettings`/`saveRanges`, `deleteSession` and `pendingDeletions`. All commands use the native writer through bridge v12 (local operations were introduced in v6); no account/network or screen lifecycle is required. SQL schema v3 adds a durable file-cleanup queue. Details require explicit aggregate parameters; unavailable metrics stay null. Selected ranges are snapshotted at session start. Recording/paused/finishing sessions cannot be deleted. A pending cleanup is visible and retryable with the same session ID, including after restart. Shared copies remain outside this operation. Product history, deletion confirmation and user CSV/GPX export are added in stage 4. See [local operations contract and verification](docs/local-data-operations.md).
 
 ### Local data verification
 
-The [combined verification report](../../docs/local-data-validation.md) records schema v3/bridge v6 fixtures, private legacy parameter sensitivity, offline API-34 tests, and the current embedded-JS APK identity. `LocalDataValidationTest` checks a saved normalized HR/GPS session across clock changes, stream losses, pause, reopen and deletion. To verify actual process termination on the named **dedicated emulator only**, after installing debug and test APKs:
+The [combined verification report](docs/local-data-validation.md) records schema v3/bridge v6 fixtures, private legacy parameter sensitivity, offline API-34 tests, and the current embedded-JS APK identity. `LocalDataValidationTest` checks a saved normalized HR/GPS session across clock changes, stream losses, pause, reopen and deletion. To verify actual process termination on the named **dedicated emulator only**, after installing debug and test APKs:
 
 ```sh
 ANDROID_HOME="$HOME/.cache/veymur-stage0/android-sdk" python3 scripts/verify-local-data-process-death.py --serial emulator-5554
 ```
 
-The driver rejects physical serials and mismatched AVDs. It force-stops only the dedicated emulator test host, verifies the committed prefix/uncommitted rollback and interrupted aggregates in a fresh process. Ordinary instrumentation skips this probe; use the driver for both phases. [Physical phone protocol](../../docs/recorder-validation.md) remains open; emulator success does not establish BLE, GPS, locked-screen persistence or battery behavior on a phone.
+The driver rejects physical serials and mismatched AVDs. It force-stops only the dedicated emulator test host, verifies the committed prefix/uncommitted rollback and interrupted aggregates in a fresh process. Ordinary instrumentation skips this probe; use the driver for both phases. [Physical phone protocol](docs/recorder-validation.md) remains open; emulator success does not establish BLE, GPS, locked-screen persistence or battery behavior on a phone.
 
 ## Stage 1: application and design foundation (2026-10-19)
 
@@ -256,7 +256,7 @@ The existing Android model remains logical schema v1 / SQLCipher database v3.
 No dependency or schema change is required for this increment. Native `Journal`
 continues to own database access; `latest`, export and close now enforce its writer
 thread guard too. The inventory and verification report is
-[stage-2/local-storage-verification.ru.md](../../docs/stage-2/local-storage-verification.ru.md).
+[stage-2/local-storage-verification.ru.md](docs/stage-2/local-storage-verification.ru.md).
 
 A failed pause/resume/finish now stops the session engine in `interrupted` state.
 Retrying finish commits an interruption at the available prefix instead of extending
@@ -315,7 +315,7 @@ finish reserve (20 MiB), 5 s HR staleness and alert cooldown are provisional tes
 policies, not phone-validated product guarantees. Stage 3 for both platforms remains
 open: Swift/iOS, actual BLE/GPS, background/locking, notification delivery/DND and
 battery measurements require hardware validation. See the implementation inventory,
-commands, sources and results in [the stage 3 report](../../docs/stage-3/native-recorder-verification.ru.md).
+commands, sources and results in [the stage 3 report](docs/stage-3/native-recorder-verification.ru.md).
 
 Stage 3 results: TypeScript and ESLint passed; JS 50/50; Kotlin JVM 46/46;
 Android instrumentation 56 passed with 1 expected external-probe skip; Polar replay

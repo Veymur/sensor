@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/sensor/assets/icon.png" width="136" height="136" alt="Veymur Sensor app icon">
+  <img src="assets/icon.png" width="136" height="136" alt="Veymur Sensor app icon">
 </p>
 
 <h1 align="center">Veymur Sensor</h1>
@@ -103,7 +103,7 @@ Veymur Sensor requires **Android 13 or later** on **arm64-v8a** or **x86_64**. O
 
 Workouts are stored on the phone in a SQLCipher database with key protection backed by Android Keystore. Route recording is optional. CSV and GPX exports are unencrypted, and GPX files contain precise coordinates.
 
-The current APK build uses debug signing. If Android rejects an update because the signing keys differ, export the workouts you want to keep before uninstalling the old version.
+Local builds without release signing configured use the debug key. If Android rejects an update because the signing keys differ, export the workouts you want to keep before uninstalling the old version.
 
 ## Build from source
 
@@ -112,18 +112,19 @@ The app uses **Expo, React Native, and TypeScript** for the interface. Its **Kot
 Use **Node 22.22.2**, **npm 10.9.7**, **JDK 21**, and **Python 3** for APK verification. Install Android SDK Platform 36, Build Tools 36.0.0, platform-tools, NDK 27.1.12297006, and CMake 3.22.1. Set `JAVA_HOME` and `ANDROID_HOME` before running these commands from the repository root.
 
 ```bash
-cd apps/sensor
 npm ci
 npm run prebuild:android
 npm run build:android:offline
 npm run verify:android:offline
 ```
 
-The APK is written to `apps/sensor/android/app/build/outputs/apk/release/app-release.apk`.
+The APK is written to `android/app/build/outputs/apk/release/app-release.apk`.
 
-See the [app development guide](apps/sensor/README.md), [compatibility notes](docs/compatibility.md), [native Kotlin prototype](apps/sensor-stage0/README.md), or [Expo bridge probe](apps/sensor-bridge-probe/README.md) for more detail.
+See the [app development guide](DEVELOPMENT.md) and [compatibility notes](docs/compatibility.md).
 
-Maintainers build and sign release APKs locally. The release key never leaves the maintainer's machine. `npm run release:apk -- 0.1.0` sets the version, builds and verifies the APK, and checks its signature. It writes `apps/sensor/artifacts/release/veymur-sensor.apk`, which is then attached by hand to the `v0.1.0` GitHub release.
+The original Kotlin recording prototype and the Expo-to-Kotlin integration probe are preserved in the [archive/sensor-prototypes branch](https://github.com/Veymur/sensor/tree/archive/sensor-prototypes).
+
+Maintainers build and sign release APKs locally. The release key never leaves the maintainer's machine. `npm run release:apk -- 0.1.0` sets the version, builds and verifies the APK, and checks its signature. It writes `artifacts/release/veymur-sensor.apk`, which is then attached by hand to the `v0.1.0` GitHub release.
 
 ## Contributing
 
@@ -135,4 +136,4 @@ Veymur Sensor is licensed under the [Apache License 2.0](LICENSE). Copyright 202
 
 The license covers the source code. It does not grant permission to use the Veymur name, logo, or app icon, except to describe where the code came from.
 
-Third-party components keep their own licenses: the bundled fonts (see their [license notices](apps/sensor/assets/fonts/README.md)), the Polar BLE SDK, and SQLCipher.
+Third-party components keep their own licenses: the bundled fonts (see their [license notices](assets/fonts/README.md)), the Polar BLE SDK, and SQLCipher.
