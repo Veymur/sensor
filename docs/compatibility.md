@@ -29,7 +29,7 @@ React Native/Expo, MapLibre, and iOS are not included in this diagnostic APK. Fu
 
 ## Android migration dependency experiment — October 13, 2026
 
-The selected bridge is a **local Expo Module**, tested in the separate [sensor-bridge-probe](../apps/sensor-bridge-probe/README.md). It uses an Expo development client, prebuild/CNG and the New Architecture. A second Turbo Native Module adapter was not created. Version requirements below are sourced from official documentation; actual build/runtime evidence is recorded separately in [the experiment report](stage-0/react-native-bridge-validation.ru.md).
+The selected bridge is a **local Expo Module**, tested in the separate `sensor-bridge-probe`. It uses an Expo development client, prebuild/CNG and the New Architecture. A second Turbo Native Module adapter was not created. Version requirements below are sourced from official documentation; actual build/runtime evidence is recorded separately in [the experiment report](stage-0/react-native-bridge-validation.ru.md).
 
 | Component | Exact selected version / requirement | Source checked October 13, 2026 |
 |---|---|---|

@@ -121,7 +121,9 @@ npm run verify:android:offline
 
 The APK is written to `apps/sensor/android/app/build/outputs/apk/release/app-release.apk`.
 
-See the [app development guide](apps/sensor/README.md), [compatibility notes](docs/compatibility.md), [native Kotlin prototype](apps/sensor-stage0/README.md), or [Expo bridge probe](apps/sensor-bridge-probe/README.md) for more detail.
+See the [app development guide](apps/sensor/README.md) and [compatibility notes](docs/compatibility.md).
+
+The original Kotlin recording prototype and the Expo-to-Kotlin integration probe are preserved in the [archive/sensor-prototypes branch](https://github.com/Veymur/sensor/tree/archive/sensor-prototypes).
 
 Maintainers build and sign release APKs locally. The release key never leaves the maintainer's machine. `npm run release:apk -- 0.1.0` sets the version, builds and verifies the APK, and checks its signature. It writes `apps/sensor/artifacts/release/veymur-sensor.apk`, which is then attached by hand to the `v0.1.0` GitHub release.
 

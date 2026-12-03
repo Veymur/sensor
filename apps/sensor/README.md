@@ -129,7 +129,7 @@ For an emulator offline-start check: stop the Metro process started for this pro
 - Export last session creates a schema-1 diagnostic ZIP and opens Android sharing with a scoped read URI. The chooser is not proof a recipient saved the file. The ZIP can include precise coordinates; choose the destination deliberately.
 - After interrupted process termination, reopening the service marks the available unfinished portion interrupted and shows the recovered count. Export reads the latest available session. No continuity after force-stop/reboot, automatic stream resumption, old-prototype data import or full history UI is promised.
 
-Analyze an exported ZIP from the platform root with `python3 apps/sensor-stage0/scripts/analyze_export.py /path/to/export.zip`. Counts, pauses, HR/GPS gaps and receipt timestamps are diagnostic facts; no zero filling or medical interpretation is added.
+Analyze an exported ZIP from the repository root with `python3 apps/sensor/scripts/analyze_export.py /path/to/export.zip`. Counts, pauses, HR/GPS gaps and receipt timestamps are diagnostic facts; no zero filling or medical interpretation is added.
 
 Current build identities, exact checks and open hardware criteria: [preliminary stage-8 report](../../docs/android-migration-delivery.md). Stage 7 is deferred by the user; stage 8 is not fully complete until the physical-device comparison is done.
 
@@ -192,8 +192,8 @@ adb -s emulator-5554 shell am instrument -w -r \
   com.veymur.sensor.test/androidx.test.runner.AndroidJUnitRunner
 adb -s emulator-5554 pull /sdcard/Android/data/com.veymur.sensor/files/stage4-synthetic-completed.zip /tmp/stage4-completed.zip
 adb -s emulator-5554 pull /sdcard/Android/data/com.veymur.sensor/files/stage4-synthetic-interrupted.zip /tmp/stage4-interrupted.zip
-python3 ../sensor-stage0/scripts/analyze_export.py /tmp/stage4-completed.zip
-python3 ../sensor-stage0/scripts/analyze_export.py /tmp/stage4-interrupted.zip
+python3 scripts/analyze_export.py /tmp/stage4-completed.zip
+python3 scripts/analyze_export.py /tmp/stage4-interrupted.zip
 ```
 
 Both ZIPs passed the unchanged Python analyzer and CRC checks. Full stage 4 commands, main/clean APK hashes, synthetic results and limits: [native core report](../../docs/stage-0/react-native-core-migration-validation.ru.md).
