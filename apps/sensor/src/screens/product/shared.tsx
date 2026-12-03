@@ -37,7 +37,7 @@ export function StorageDialog({
       <Label>
         • Export and delete stay available even if you never sign in.
       </Label>
-      {onOpenDiagnostics && (
+      {__DEV__ && onOpenDiagnostics && (
         <Action
           title="Recorder diagnostics"
           variant="secondary"
