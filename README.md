@@ -7,8 +7,13 @@
 <p align="center">Track your heart rate and take your workout history with you.</p>
 
 <p align="center">
-  <a href="https://github.com/Veymur/sensor/actions/workflows/sensor.yml"><img src="https://github.com/Veymur/sensor/actions/workflows/sensor.yml/badge.svg?branch=main" alt="Sensor JavaScript checks"></a>
-  <a href="https://github.com/Veymur/sensor/actions/workflows/format.yml"><img src="https://github.com/Veymur/sensor/actions/workflows/format.yml/badge.svg?branch=main" alt="Formatting checks"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0"></a>
+  <a href="#download"><img src="https://img.shields.io/badge/platforms-Android-3DDC84" alt="Platforms: Android"></a>
+  <a href="https://github.com/Veymur/sensor/releases/latest"><img src="https://img.shields.io/github/v/release/Veymur/sensor?label=release&amp;sort=date" alt="Latest release version"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Veymur/sensor/releases/latest/download/veymur-sensor.apk"><img src="https://img.shields.io/badge/Download%20latest%20version-0B6A63?style=for-the-badge&logo=android&logoColor=white" alt="Download the latest Veymur Sensor APK" height="36"></a>
 </p>
 
 ## Overview
@@ -80,10 +85,6 @@ Veymur Sensor is an Android workout recorder for people who train with a Polar V
 </p>
 
 ## Download
-
-<p>
-  <a href="https://github.com/Veymur/sensor/releases/latest/download/veymur-sensor.apk"><img src="https://img.shields.io/badge/Download-APK-0B6A63?style=for-the-badge&logo=android&logoColor=white" alt="Download the latest Veymur Sensor APK" height="36"></a>
-</p>
 
 The button always downloads the APK from the [latest release](https://github.com/Veymur/sensor/releases/latest). Earlier versions are in [GitHub Releases](https://github.com/Veymur/sensor/releases). You can also [build the standalone APK from source](#build-from-source).
 
