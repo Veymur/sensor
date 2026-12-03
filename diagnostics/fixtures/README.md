@@ -15,7 +15,7 @@ The source SHA-256, original/requested/retained sequence ranges, schema fingerpr
 
 ## Prepare and verify
 
-From `apps/sensor` (Python standard library only):
+From the repository root (Python standard library only):
 
 ```bash
 python3 scripts/prepare_polar_fixture.py prepare /private/capture.zip \

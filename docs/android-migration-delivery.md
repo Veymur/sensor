@@ -27,9 +27,9 @@ The older core identities (`stage0-777a33b-host-v1`, `stage0-777a33b-bridge-v2`)
 
 ## Reproduction and results
 
-Use the tools/commands in [sensor README](../apps/sensor/README.md): Node 22.22.2/npm 10.9.7, full JDK 21, SDK/build tools 36/36.0.0, NDK 27.1.12297006/CMake 3.22.1, Gradle 9.3.1 checksum pin, Kotlin 2.3.20/AGP 8.12.0. Expo 57.0.28/RN 0.86.3 and native dependencies are unchanged. No EAS account or server is required. Dependency acquisition/build requires network access when caches are absent; autonomous app startup does not.
+Use the tools/commands in [sensor README](../DEVELOPMENT.md): Node 22.22.2/npm 10.9.7, full JDK 21, SDK/build tools 36/36.0.0, NDK 27.1.12297006/CMake 3.22.1, Gradle 9.3.1 checksum pin, Kotlin 2.3.20/AGP 8.12.0. Expo 57.0.28/RN 0.86.3 and native dependencies are unchanged. No EAS account or server is required. Dependency acquisition/build requires network access when caches are absent; autonomous app startup does not.
 
-From `apps/sensor`:
+From the repository root:
 
 ```bash
 npm ci

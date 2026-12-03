@@ -25,7 +25,15 @@ const base = args.length
     ).trim()
   : null;
 const files = base
-  ? gitFiles("diff", "--name-only", "--diff-filter=ACMR", "-z", base, "HEAD")
+  ? gitFiles(
+      "diff",
+      "--name-only",
+      "--find-renames=100%",
+      "--diff-filter=ACM",
+      "-z",
+      base,
+      "HEAD",
+    )
   : [
       ...gitFiles("diff", "HEAD", "--name-only", "--diff-filter=ACMR", "-z"),
       ...gitFiles("ls-files", "--others", "--exclude-standard", "-z"),

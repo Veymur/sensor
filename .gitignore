@@ -21,3 +21,5 @@ diagnostic-exports/
 FORMATTING.md
 *.jks
 *.keystore
+/android/
+/ios/

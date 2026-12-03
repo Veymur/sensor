@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-app_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-output_dir="$app_dir/artifacts/release"
+repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+output_dir="$repo_dir/artifacts/release"
 output_apk="$output_dir/veymur-sensor.apk"
-built_apk="$app_dir/android/app/build/outputs/apk/release/app-release.apk"
+built_apk="$repo_dir/android/app/build/outputs/apk/release/app-release.apk"
 
 fail() {
   echo "release:apk: $*" >&2
@@ -30,8 +30,8 @@ if ((version_code < 1)); then
   fail "0.0.0 is not a valid release version"
 fi
 
-if [[ -z "${ANDROID_HOME:-}" && -f "$app_dir/scripts/android-env.sh" ]]; then
-  source "$app_dir/scripts/android-env.sh"
+if [[ -z "${ANDROID_HOME:-}" && -f "$repo_dir/scripts/android-env.sh" ]]; then
+  source "$repo_dir/scripts/android-env.sh"
 fi
 [[ -n "${ANDROID_HOME:-}" ]] || fail "set ANDROID_HOME and JAVA_HOME first"
 
@@ -54,7 +54,7 @@ expected_fingerprint="$(
 )" || true
 [[ -n "$expected_fingerprint" ]] || fail "cannot open the keystore: wrong password or alias"
 
-if [[ -n "$(git -C "$app_dir" status --porcelain)" ]]; then
+if [[ -n "$(git -C "$repo_dir" status --porcelain)" ]]; then
   echo "release:apk: warning: the working tree has uncommitted changes, the APK will include them" >&2
 fi
 
@@ -62,7 +62,7 @@ export VEYMUR_VERSION_NAME="$major.$minor.$patch"
 export VEYMUR_VERSION_CODE="$version_code"
 echo "Building Veymur Sensor $VEYMUR_VERSION_NAME (versionCode $VEYMUR_VERSION_CODE)"
 
-cd "$app_dir"
+cd "$repo_dir"
 rm -f "$built_apk"
 npm run prebuild:android
 npm run build:android:offline
